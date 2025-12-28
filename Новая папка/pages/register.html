@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BookVault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl">
+        <div class="text-center mb-8">
+            <a href="../index.html" class="inline-flex items-center space-x-2 text-blue-900 hover:text-blue-700 transition-colors">
+                <i class="fas fa-book text-3xl"></i>
+                <span class="font-['Merriweather'] text-2xl">BookVault</span>
+            </a>
+            <h1 class="text-3xl font-['Merriweather'] text-blue-900 mt-4">Join Our Reading Community</h1>
+            <p class="text-gray-600 mt-2">Create your free account</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <form id="registerForm">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="firstName" class="block text-gray-700 font-['Roboto'] font-medium mb-2">First Name</label>
+                        <div class="relative">
+                            <input type="text" id="firstName" required 
+                                   class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                   placeholder="John">
+                            <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="lastName" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Last Name</label>
+                        <div class="relative">
+                            <input type="text" id="lastName" required 
+                                   class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                   placeholder="Doe">
+                            <i class="fas fa-user absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="regEmail" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Email Address</label>
+                    <div class="relative">
+                        <input type="email" id="regEmail" required 
+                               class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="john@example.com">
+                        <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="regPassword" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="regPassword" required 
+                               class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="Create a password">
+                        <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">Must be at least 8 characters long</p>
+                </div>
+
+                <div class="mb-6">
+                    <label for="confirmPassword" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Confirm Password</label>
+                    <div class="relative">
+                        <input type="password" id="confirmPassword" required 
+                               class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="Confirm your password">
+                        <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label class="flex items-start">
+                        <input type="checkbox" required class="form-checkbox h-5 w-5 text-blue-600 rounded mt-1">
+                        <span class="ml-2 text-gray-700">
+                            I agree to the 
+                            <a href="#" class="text-blue-600 hover:text-blue-800">Terms of Service</a> 
+                            and 
+                            <a href="#" class="text-blue-600 hover:text-blue-800">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-3 rounded-lg font-['Roboto'] font-medium hover:from-blue-800 hover:to-indigo-800 transition-all duration-300 shadow-lg">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Already have an account? 
+                    <a href="login.html" class="text-blue-600 hover:text-blue-800 font-medium">Sign in here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 8) {
+                alert('Password must be at least 8 characters long!');
+                return;
+            }
+            
+            // Registration logic
+            const userProfile = {
+                username: document.getElementById('firstName').value,
+                email: document.getElementById('regEmail').value,
+                bio: 'New book enthusiast',
+                joinedDate: new Date().toLocaleDateString()
+            };
+            
+            localStorage.setItem('userProfile', JSON.stringify(userProfile));
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            alert('Registration successful! Welcome to BookVault.');
+            window.location.href = '../index.html';
+        });
+    </script>
+</body>
+</html>

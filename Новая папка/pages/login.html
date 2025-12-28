@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BookVault</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="../images/favicon.png">
+    <script src="../js/theme.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-blue-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+        <div class="text-center mb-8">
+            <a href="../index.html" class="inline-flex items-center space-x-2 text-blue-900 hover:text-blue-700 transition-colors">
+                <i class="fas fa-book text-3xl"></i>
+                <span class="font-['Merriweather'] text-2xl">BookVault</span>
+            </a>
+            <h1 class="text-3xl font-['Merriweather'] text-blue-900 mt-4">Welcome Back</h1>
+            <p class="text-gray-600 mt-2">Sign in to your account</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <form id="loginForm">
+                <div class="mb-6">
+                    <label for="email" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Email Address</label>
+                    <div class="relative">
+                        <input type="email" id="email" required 
+                               class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="Enter your email">
+                        <i class="fas fa-envelope absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <label for="password" class="block text-gray-700 font-['Roboto'] font-medium mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="password" required 
+                               class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                               placeholder="Enter your password">
+                        <i class="fas fa-lock absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mb-6">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded">
+                        <span class="ml-2 text-gray-700">Remember me</span>
+                    </label>
+                    <a href="#" class="text-blue-600 hover:text-blue-800 font-medium">Forgot password?</a>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-3 rounded-lg font-['Roboto'] font-medium hover:from-blue-800 hover:to-indigo-800 transition-all duration-300 shadow-lg">
+                    Sign In
+                </button>
+            </form>
+
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Don't have an account? 
+                    <a href="register.html" class="text-blue-600 hover:text-blue-800 font-medium">Sign up here</a>
+                </p>
+            </div>
+
+            <div class="mt-8 pt-8 border-t border-gray-200">
+                <p class="text-center text-gray-600 mb-4">Or continue with</p>
+                <div class="grid grid-cols-2 gap-4">
+                    <button class="flex items-center justify-center space-x-2 bg-gray-100 hover:bg-gray-200 py-3 rounded-lg transition-colors">
+                        <i class="fab fa-google text-red-600"></i>
+                        <span class="font-medium">Google</span>
+                    </button>
+                    <button class="flex items-center justify-center space-x-2 bg-gray-100 hover:bg-gray-200 py-3 rounded-lg transition-colors">
+                        <i class="fab fa-facebook text-blue-600"></i>
+                        <span class="font-medium">Facebook</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/auth.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Simple validation
+            if (email && password) {
+                // In a real app, this would be an API call
+                const userProfile = {
+                    username: email.split('@')[0],
+                    email: email,
+                    bio: 'Book enthusiast',
+                    loggedIn: true
+                };
+                
+                localStorage.setItem('userProfile', JSON.stringify(userProfile));
+                localStorage.setItem('isLoggedIn', 'true');
+                
+                alert('Login successful! Redirecting...');
+                window.location.href = '../index.html';
+            }
+        });
+    </script>
+</body>
+</html>
